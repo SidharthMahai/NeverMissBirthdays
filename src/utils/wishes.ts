@@ -1,0 +1,51 @@
+export const wishTemplates = {
+  'Short & Sweet': [
+    'Happy birthday, {name}! Big hug from me 🫶',
+    'Happy birthday, {name} 🥳 Hope you get absolutely spoiled today!',
+    'Cheers to you, {name}! Have the best birthday 🥂',
+    'Happy birthday, {name}! Save me a slice? 🍰',
+    'Sending you lots of birthday love, {name} 💛',
+  ],
+  Heartfelt: [
+    'Happy birthday, {name} ❤️ You make the ordinary days a lot more fun. I’m so glad I know you.',
+    'Happy birthday, {name}! I hope you feel as loved today as you make the people around you feel all year 🫶',
+    'I don’t say this nearly enough, {name}, but I’m really grateful for you. Happy birthday 💛',
+    'Happy birthday, {name} 🌻 I hope this is the year you get to do that thing you’ve been quietly dreaming about.',
+    'Happy birthday, {name}! Here’s to more long conversations where we completely lose track of time ❤️',
+  ],
+  'Funny & Sarcastic': [
+    'Happy birthday, {name}! I was going to get you something expensive, but then I remembered my budget. Enjoy this premium text 🎁',
+    'Happy birthday, {name} 🎂 I did the math on the candles. Let’s just use one.',
+    'Happy birthday, {name}! You’re still young enough to make bad decisions. Just stretch first 😂',
+    'Happy birthday, {name}! I remembered without any help whatsoever. Please don’t check my emails 👀',
+    'Happy birthday, {name} 🥳 May your back be as flexible as your definition of “early twenties.”',
+  ],
+  Professional: [
+    'Happy birthday, {name}! Wishing you good health and a rewarding year ahead 🎉',
+    'Happy birthday, {name}! It’s a pleasure working with you. Enjoy your day 🎂',
+    'Wishing you a very happy birthday, {name}! Hope you get some time to celebrate with your favorite people 🎈',
+    'Happy birthday, {name}! Thank you for everything you bring to the team. Have a wonderful celebration 🎉',
+    'Best wishes on your birthday, {name}! I hope the year ahead brings you plenty to celebrate 🌟',
+  ],
+  'Best Friend': [
+    'Happy birthday, {name} ❤️ Thanks for picking up my calls even when you know it’s about the same problem again 😂',
+    'HAPPY BIRTHDAY, {name} 🥳 I’ve picked out the most embarrassing photo of us. You have an hour to negotiate.',
+    'Happy birthday to my favorite person to do absolutely nothing with. Love you, {name} 🫶',
+    'Happy birthday, {name}! Imagine if we’d never met. Who would I send 37 reels to before breakfast? 😂',
+    'Happy birthday, {name} 💛 Let’s actually take that trip this year. The group chat has suffered enough.',
+  ],
+  Hinglish: [
+    'Happy birthday, {name}! 🥳 Khush reh, mast reh, aur party ki location bhej.',
+    'Janamdin mubarak, {name}! ❤️ Dua hai ki iss saal teri saari wishes poori ho jaayein.',
+    'Happy birthday, {name}! Umar badh rahi hai, par harkatein wahi rakhna please 😂',
+    'Happy birthday, {name}! 🎂 Aaj calories ki chhutti hai. Mere naam ka bhi ek slice kha lena.',
+    'Happy birthday, {name} 🫶 Iss saal “jaldi milte hain” ko thoda seriously lete hain?',
+  ],
+  Belated: [
+    'Happy belated birthday, {name}! I’m sorry I missed it. How did you celebrate? 💛',
+    'My timing needs work, {name} 😅 Happy belated birthday! I hope you had a lovely day.',
+    'Happy belated birthday, {name}! Can we call it birthday week and grab cake together? 🍰',
+    'I missed your birthday, {name}, and I owe you a proper catch-up. Sending you a big belated birthday hug 🫶',
+    'Just when you thought you’d finished replying to birthday messages… here I am 😅 Happy belated birthday, {name}!',
+  ],
+};

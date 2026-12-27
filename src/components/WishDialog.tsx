@@ -1,16 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
+import { wishTemplates } from '../utils/wishes';
+
+type Tone = keyof typeof wishTemplates;
 
 export function WishDialog({ name, onClose }: { name: string; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const first = name.trim().split(/\s+/)[0];
-  const templates = {
-    Warm: `Happy birthday, ${first}! So glad you're in my life. Hope today is full of your favorite people and a very good cake.`,
-    Playful: `Happy birthday, ${first}! I remembered all by myself. Please direct any follow-up questions to my calendar.`,
-    Simple: `Happy birthday, ${first}! Hope you have a lovely day and a wonderful year ahead.`,
-    Professional: `Happy birthday, ${first}! Wishing you a year of good health, happiness and success.`,
-  };
-  const [tone, setTone] = useState('Warm');
-  const [message, setMessage] = useState(templates.Warm);
+  const [tone, setTone] = useState<Tone>('Short & Sweet');
+  const [index, setIndex] = useState(() => Math.floor(Math.random() * wishTemplates[tone].length));
+  const [draft, setDraft] = useState<string>();
+  const options = wishTemplates[tone];
+  const original = options[index].replace('{name}', () => first);
+  const message = draft ?? original;
+
+  function choose(next: Tone) {
+    if (message !== original && !window.confirm('Replace your edited message with another wish?')) return;
+    setIndex(next === tone ? (index + 1) % options.length : 0);
+    setTone(next);
+    setDraft(undefined);
+  }
   useEffect(() => {
     const element = dialog.current!;
     element.showModal();
@@ -22,15 +30,18 @@ export function WishDialog({ name, onClose }: { name: string; onClose: () => voi
         <h3 id="wish-title">A wish for {name}</h3>
         <button className="ghost" onClick={onClose}>Close</button>
       </div>
-      <div className="view-switch">
-        {Object.entries(templates).map(([label, text]) => (
-          <button key={label} aria-pressed={tone === label}
-            onClick={() => { setTone(label); setMessage(text); }}>{label}</button>
-        ))}
-      </div>
-      <label>Your message
-        <textarea rows={5} value={message} onChange={event => setMessage(event.target.value)} />
+      <label>Wish style
+        <select value={tone} onChange={event => choose(event.target.value as Tone)}>
+          {Object.keys(wishTemplates).map(label => <option key={label}>{label}</option>)}
+        </select>
       </label>
+      <label>Your message
+        <textarea rows={5} value={message} onChange={event => setDraft(event.target.value)} />
+      </label>
+      <div className="panel-header wrap">
+        <small aria-live="polite">Wish {index + 1} of {options.length}</small>
+        <button className="ghost" onClick={() => choose(tone)}>Generate another</button>
+      </div>
       <p>Choose the chat in WhatsApp and review your wish before sending.</p>
       <a className="wish" target="_blank" rel="noopener noreferrer"
         href={message.trim() ? 'https://wa.me/?text=' + encodeURIComponent(message.trim()) : undefined}>

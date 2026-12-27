@@ -599,7 +599,8 @@ fieldset {
   overflow-wrap: anywhere;
 }
 .wish-dialog::backdrop { background: #21152e70; }
-.wish-dialog .view-switch { margin: 1rem 0; }
+.wish-dialog label { margin: 1rem 0; }
+.wish-dialog select { width: 100%; min-width: 0; }
 .wish-dialog textarea { width: 100%; resize: vertical; }
 .wish-dialog p { font-size: .88rem; }
 .wish-dialog a, button.wish {
