@@ -34,9 +34,17 @@ export interface BirthdayFilters {
   month: number | 'all';
 }
 
-export interface ReminderSettings {
-  userId: string;
+export const reminderDays = [14, 7, 3, 1, 0] as const;
+
+export interface ReminderPreferences {
   reminderEnabled: boolean;
   reminderEmail?: string;
+  days: number[];
+  weekly: boolean;
+  monthly: boolean;
+}
+
+export interface ReminderSettings extends ReminderPreferences {
+  userId: string;
   updatedAt?: string;
 }

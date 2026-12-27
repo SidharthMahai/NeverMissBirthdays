@@ -1,17 +1,20 @@
 import { FormEvent, useState } from 'react';
-import { ReminderSettings } from '../types/birthday';
+import { reminderDays, ReminderPreferences } from '../types/birthday';
 
 interface ReminderSettingsModalProps {
-  initial?: ReminderSettings;
+  initial: ReminderPreferences;
   saving: boolean;
   onClose: () => void;
-  onSave: (settings: Pick<ReminderSettings, 'reminderEnabled' | 'reminderEmail'>) => Promise<void>;
+  onSave: (settings: ReminderPreferences) => Promise<void>;
 }
 
 export const ReminderSettingsModal = ({ initial, saving, onClose, onSave }: ReminderSettingsModalProps) => {
   const [reminderEnabled, setReminderEnabled] = useState(Boolean(initial?.reminderEnabled));
   const [reminderEmail, setReminderEmail] = useState(initial?.reminderEmail ?? '');
   const [error, setError] = useState('');
+  const [days, setDays] = useState(initial.days);
+  const [weekly, setWeekly] = useState(initial.weekly);
+  const [monthly, setMonthly] = useState(initial.monthly);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -25,10 +28,15 @@ export const ReminderSettingsModal = ({ initial, saving, onClose, onSave }: Remi
       return;
     }
 
+    if (reminderEnabled && !days.length && !weekly && !monthly) {
+      setError('Choose at least one reminder or digest.');
+      return;
+    }
     try {
       setError('');
       await onSave({
         reminderEnabled,
+        days, weekly, monthly,
         reminderEmail: reminderEnabled ? email : undefined,
       });
       onClose();
@@ -49,7 +57,7 @@ export const ReminderSettingsModal = ({ initial, saving, onClose, onSave }: Remi
         </div>
 
         <p className="settings-copy">
-          One setting for this Access ID. If enabled, reminder emails are sent for all saved birthdays.
+          Choose when to hear about your saved birthdays. All dates use India time.
         </p>
 
         <fieldset>
@@ -68,6 +76,7 @@ export const ReminderSettingsModal = ({ initial, saving, onClose, onSave }: Remi
         </fieldset>
 
         {reminderEnabled ? (
+          <>
           <label>
             Reminder email
             <input
@@ -78,6 +87,30 @@ export const ReminderSettingsModal = ({ initial, saving, onClose, onSave }: Remi
               disabled={saving}
             />
           </label>
+          <fieldset disabled={saving}>
+            <legend>Individual reminders</legend>
+            <div className="inline-options timing">
+              {reminderDays.map(day => (
+                <label key={day}>
+                  <input type="checkbox" checked={days.includes(day)}
+                    onChange={event => setDays(event.target.checked
+                      ? [...days, day] : days.filter(value => value !== day))} />
+                  {day === 0 ? 'On the birthday' : day === 1 ? '1 day before' : day + ' days before'}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset disabled={saving}>
+            <legend>Birthday digests</legend>
+            <div className="inline-options timing">
+              <label><input type="checkbox" checked={weekly} onChange={event => setWeekly(event.target.checked)} />
+                Weekly on Monday</label>
+              <label><input type="checkbox" checked={monthly} onChange={event => setMonthly(event.target.checked)} />
+                Monthly on the 1st</label>
+            </div>
+            <small>Only sent when there are birthdays that week or month. For digests only, clear individual reminders.</small>
+          </fieldset>
+          </>
         ) : (
           <small>Email reminders are currently disabled for this account.</small>
         )}
@@ -88,7 +121,7 @@ export const ReminderSettingsModal = ({ initial, saving, onClose, onSave }: Remi
           </button>
         </div>
 
-        {error ? <small>{error}</small> : null}
+        {error ? <small role="alert">{error}</small> : null}
       </form>
     </div>
   );

@@ -533,6 +533,96 @@ fieldset {
   }
 }
 
+.view-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: #f6eff7;
+  padding: 4px;
+  border-radius: 15px;
+}
+
+.view-switch button {
+  flex: 1;
+  background: transparent;
+  color: #685b80;
+  font-size: .9rem;
+  padding: .45rem .8rem;
+}
+
+.view-switch button[aria-pressed=true] {
+  background: white;
+  color: #ad3155;
+  box-shadow: 0 2px 8px #46203c19;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, .7vw, 10px);
+  text-align: center;
+  margin: 1rem 0;
+  color: #685b80;
+}
+
+.calendar button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  min-height: 5rem;
+  padding: .5rem .2rem;
+  background: #faf8fc;
+  color: #504064;
+  border: 1px solid #efe8f3;
+}
+
+.calendar button:has(span) { background: linear-gradient(145deg,#ffe7e6,#fff0f7); color: #a62953; }
+.calendar button[aria-current] { border-color: #bf3961; text-decoration: underline; }
+.calendar button[aria-pressed=true] { background: #ac3559; color: white; }
+.calendar span { display: flex; max-width: 100%; gap: .2rem; font-size: .8rem; }
+.calendar b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.calendar b + b { flex-shrink: 0; }
+.calendar em { display: none; }
+.filters { margin-bottom: 1rem; }
+.row-meta div { flex-wrap: wrap; }
+.timing { margin: .5rem 0; }
+.timing input { accent-color: #ad3155; }
+.modal-card fieldset, .modal-card input { min-width: 0; }
+.modal-card, .modal-backdrop { z-index: 5; }
+.wish-dialog {
+  border: 0;
+  border-radius: 22px;
+  width: min(480px, 94vw);
+  padding: 1.3rem;
+  color: #625578;
+  overflow-wrap: anywhere;
+}
+.wish-dialog::backdrop { background: #21152e70; }
+.wish-dialog .view-switch { margin: 1rem 0; }
+.wish-dialog textarea { width: 100%; resize: vertical; }
+.wish-dialog p { font-size: .88rem; }
+.wish-dialog a, button.wish {
+  background: #e5faf1;
+  color: #116349;
+  border: 1px solid #c4ebdb;
+}
+.wish-dialog a {
+  display: block;
+  text-align: center;
+  font-weight: 700;
+  padding: .75rem;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.wish-dialog a:not([href]) { opacity: .5; }
+@media (max-width: 640px) {
+  .calendar button { min-height: 3.5rem; font-size: .88rem; border-radius: 9px; }
+  .calendar b { display: none; }
+  .calendar em { display: block; font-style: normal; font-size: .72rem; }
+  .row-meta button { padding: .55rem; font-size: .86rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

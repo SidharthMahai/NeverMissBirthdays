@@ -5,6 +5,7 @@ import { BirthdayRecord, ReminderSettings } from '../types/birthday';
 import { daysUntilNextBirthday, formatBirthday } from '../utils/date';
 import { BirthdayFormModal } from './BirthdayFormModal';
 import { BirthdayList } from './BirthdayList';
+import { BirthdayCalendar } from './BirthdayCalendar';
 import { Filters } from './Filters';
 import { ReminderSettingsModal } from './ReminderSettingsModal';
 import { StatCard } from './StatCard';
@@ -43,11 +44,7 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
   const [accountDeleting, setAccountDeleting] = useState(false);
 
   const upcomingPreview = useMemo(() => upcoming.slice(0, 3), [upcoming]);
-  const effectiveSettings: ReminderSettings = settings ?? {
-    userId: accessId,
-    reminderEnabled: false,
-  };
-  const settingsLoaded = !settingsLoading && settings !== null && !settingsLoadFailed;
+  const [calendar, setCalendar] = useState(false);
   const actionsBusy = isSaving || deletingId !== null || accountDeleting;
 
   useEffect(() => {
@@ -140,13 +137,13 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
           <span className="badge">NeverMissBirthdays</span>
           <h1>Your anti-embarrassment birthday command center</h1>
           <p>
-            Add birthdays once. Get reminder-ready data for automated email nudges before big dates, so your
-            memory can go back to forgetting where you left your charger.
+            Add birthdays once. Pick your email reminders, then let your memory go back to
+            forgetting where you left your charger.
           </p>
         </div>
         <div className="topbar-actions">
           <span className="access-pill">ID: {accessId}</span>
-          <button type="button" className="ghost" onClick={() => setSettingsModalOpen(true)}>
+          <button type="button" className="ghost" disabled={!settings || settingsLoading || accountDeleting} onClick={() => setSettingsModalOpen(true)}>
             Email Reminder Settings
           </button>
           <button type="button" className="ghost" onClick={onChangeUser}>
@@ -161,7 +158,8 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
         </div>
       </header>
       {notice ? <div className={`toast ${notice.type}`}>{notice.message}</div> : null}
-      {settingsLoaded && !effectiveSettings.reminderEnabled ? (
+      {settingsLoadFailed && <div role="alert" className="toast error">Reminder settings unavailable. Refresh to retry.</div>}
+      {settings && !settings.reminderEnabled ? (
         <div className="empty-state reminder-banner">
           <h3>Email reminders are currently off</h3>
           <p>Enable reminders once and we’ll notify you for all birthdays in this Access ID.</p>
@@ -239,8 +237,12 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
       <section className="panel">
         <div className="panel-header wrap">
           <h3>All Birthdays</h3>
-          <Filters value={filters} onChange={setFilters} />
+          <div className="view-switch">
+            <button aria-pressed={!calendar} onClick={() => setCalendar(false)}>List</button>
+            <button aria-pressed={calendar} onClick={() => setCalendar(true)}>Calendar</button>
+          </div>
         </div>
+        {!calendar && <Filters value={filters} onChange={setFilters} />}
         {loading ? (
           <div className="empty-inline">
             <p>Loading the celebration ledger...</p>
@@ -255,7 +257,11 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
             </button>
           </div>
         ) : null}
-        {!loading && !error ? (
+        {!loading && !error && calendar && (
+          <BirthdayCalendar records={records} onEdit={openEdit}
+            onDelete={record => void handleDelete(record)} busyId={deletingId} actionsDisabled={actionsBusy} />
+        )}
+        {!loading && !error && !calendar ? (
           <BirthdayList
             records={filteredRecords}
             onEdit={openEdit}
@@ -291,9 +297,9 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
           isSubmitting={isSaving}
         />
       ) : null}
-      {settingsModalOpen ? (
+      {settingsModalOpen && settings ? (
         <ReminderSettingsModal
-          initial={effectiveSettings}
+          initial={settings}
           saving={settingsSaving}
           onClose={() => setSettingsModalOpen(false)}
           onSave={async (next) => {

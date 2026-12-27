@@ -1,6 +1,6 @@
 # Google Sheets Format (NeverMissBirthdays)
 
-Use one shared sheet tab named `birthdays` with this exact header row in `A1:L1`:
+Use the shared tab `birthdays` with this header row in `A1:O1`:
 
 1. `record_id`
 2. `user_hash`
@@ -14,6 +14,28 @@ Use one shared sheet tab named `birthdays` with this exact header row in `A1:L1`
 10. `notes`
 11. `created_at`
 12. `updated_at`
+13. `last_24h_reminder_for`
+14. `last_day_reminder_for`
+15. `last_custom_reminder`
+
+## Reminder settings
+
+The `user_settings` tab uses columns A:H in order:
+
+`user_hash | reminder_enabled | reminder_email | updated_at | welcome_sent_at | preferences_json | last_weekly_digest | last_monthly_digest`
+
+Deploy the updated Apps Script as a new version of the existing web app.
+It fills empty headers automatically. Keep birthdays O and user_settings F:H
+free for the new fields. Leave the existing reminder history intact.
+
+Blank preferences default to one day before and the day itself. For example,
+`{"days":[7,1,0],"weekly":true,"monthly":false}` also enables a seven-day
+notice and Monday digest. Allowed offsets are 14, 7, 3, 1 and 0. An empty
+array with a digest enabled means digest-only delivery.
+
+The existing daily job uses the India calendar date. Monday covers Monday
+through Sunday. The first covers the entire calendar month. Empty digests
+are skipped. A manual workflow run also sends real emails due that day.
 
 ## Rules
 

@@ -1,4 +1,4 @@
-import { BirthdayInput, BirthdayRecord, ReminderSettings } from '../types/birthday';
+import { BirthdayInput, BirthdayRecord, ReminderPreferences, ReminderSettings } from '../types/birthday';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/$/, '') || '';
 const API_BIRTHDAYS_URL = `${API_BASE}/api/birthdays`;
@@ -36,6 +36,9 @@ const request = async <T>(body: Record<string, unknown>): Promise<T> => {
     throw new Error(message);
   }
 
+  if (parsed && typeof parsed === 'object' && 'error' in parsed) {
+    throw new Error(String(parsed.error));
+  }
   if (parsed === null) {
     throw new Error('Invalid server response');
   }
@@ -79,24 +82,26 @@ export const birthdayStore = {
 
   async getReminderSettings(userId: string) {
     const data = await request<{ settings: ReminderSettings }>({ action: 'settings_get', userId });
-    const settings = data.settings;
-    return {
-      userId,
-      reminderEnabled: Boolean(settings?.reminderEnabled),
-      reminderEmail: settings?.reminderEmail,
-      updatedAt: settings?.updatedAt,
-    };
+    return validateSettings(data.settings);
   },
 
   async updateReminderSettings(
     userId: string,
-    settings: Pick<ReminderSettings, 'reminderEnabled' | 'reminderEmail'>,
+    settings: ReminderPreferences,
   ) {
     const data = await request<{ settings: ReminderSettings }>({
       action: 'settings_update',
       userId,
       settings,
     });
-    return data.settings;
+    return validateSettings(data.settings);
   },
 };
+
+function validateSettings(settings: ReminderSettings) {
+  if (typeof settings?.reminderEnabled !== 'boolean' || !Array.isArray(settings.days) ||
+      typeof settings.weekly !== 'boolean' || typeof settings.monthly !== 'boolean') {
+    throw new Error('Custom reminders need the latest Apps Script deployment.');
+  }
+  return settings;
+}

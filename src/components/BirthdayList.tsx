@@ -1,7 +1,9 @@
+import { useState } from 'react';
+import { WishDialog } from './WishDialog';
 import { BirthdayRecord } from '../types/birthday';
 import { daysUntilNextBirthday, formatBirthday, isBirthdayToday, relationLabel } from '../utils/date';
 
-interface BirthdayListProps {
+export interface BirthdayListProps {
   records: BirthdayRecord[];
   onEdit: (record: BirthdayRecord) => void;
   onDelete: (record: BirthdayRecord) => void;
@@ -16,6 +18,7 @@ export const BirthdayList = ({
   busyId = null,
   actionsDisabled = false,
 }: BirthdayListProps) => {
+  const [wishing, setWishing] = useState<BirthdayRecord>();
   if (records.length === 0) {
     return (
       <div className="empty-state">
@@ -30,10 +33,11 @@ export const BirthdayList = ({
 
   return (
     <div className="list-shell">
+      {wishing && <WishDialog name={wishing.name} onClose={() => setWishing(undefined)} />}
       {records.map((record, index) => {
         const today = isBirthdayToday(record);
         const dueIn = daysUntilNextBirthday(record);
-        const dueLabel = today ? 'Today' : `${dueIn} day${dueIn === 1 ? '' : 's'}`;
+        const dueLabel = today ? 'Today' : Number.isFinite(dueIn) ? `${dueIn} day${dueIn === 1 ? '' : 's'}` : formatBirthday(record);
 
         return (
           <article
@@ -52,6 +56,8 @@ export const BirthdayList = ({
             <div className="row-meta">
               <strong>{dueLabel}</strong>
               <div>
+                <button type="button" className="wish" disabled={actionsDisabled}
+                  onClick={() => setWishing(record)}>WhatsApp wish</button>
                 <button
                   type="button"
                   className="ghost"
