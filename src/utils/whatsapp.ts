@@ -5,5 +5,8 @@ export function normalizeWhatsAppNumber(value = '') {
 
 export function whatsAppLink(message: string, number?: string) {
   const digits = normalizeWhatsAppNumber(number).slice(1);
-  return message.trim() ? 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message.trim()) : undefined;
+  const text = message.trim();
+  if (!text) return undefined;
+  const recipient = digits ? 'phone=' + digits + '&' : '';
+  return 'https://api.whatsapp.com/send?' + recipient + 'text=' + encodeURIComponent(text);
 }
