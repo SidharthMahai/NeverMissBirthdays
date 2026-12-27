@@ -1,6 +1,7 @@
 import { FormEvent, useMemo, useState } from 'react';
 import { BirthdayInput, BirthdayRecord, Relation } from '../types/birthday';
 import { MONTH_NAMES } from '../utils/date';
+import { normalizeWhatsAppNumber } from '../utils/whatsapp';
 
 interface BirthdayFormModalProps {
   record?: BirthdayRecord;
@@ -22,6 +23,9 @@ export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = fals
   const [month, setMonth] = useState(record?.month ?? 1);
   const [day, setDay] = useState(record?.day ?? 1);
   const [notes, setNotes] = useState(record?.notes ?? '');
+  const [phone, setPhone] = useState(record?.whatsappNumber ?? '');
+  const whatsappNumber = normalizeWhatsAppNumber(phone);
+  const invalidPhone = Boolean(phone.trim() && !whatsappNumber);
   const [submitError, setSubmitError] = useState('');
 
   const maxDay = useMemo(() => new Date(2024, month, 0).getDate(), [month]);
@@ -31,7 +35,7 @@ export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = fals
     if (isSubmitting) {
       return;
     }
-    if (!name.trim()) {
+    if (!name.trim() || invalidPhone) {
       return;
     }
 
@@ -39,6 +43,7 @@ export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = fals
       name,
       relation,
       birthdayType,
+      whatsappNumber,
       notes,
     };
 
@@ -165,6 +170,17 @@ export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = fals
         )}
 
         <label>
+          WhatsApp number with country code (optional)
+          <input type="tel" autoComplete="off" placeholder="+91 98765 43210"
+            value={phone} onChange={event => setPhone(event.target.value)}
+            aria-invalid={invalidPhone} aria-describedby="phone-help" disabled={isSubmitting} />
+          <small id="phone-help">
+            {invalidPhone ? 'Start with + and the country code. Use 7 to 15 digits in total.'
+              : 'Leave blank to choose a chat in WhatsApp.'}
+          </small>
+        </label>
+
+        <label>
           Notes (optional)
           <textarea
             rows={3}
@@ -176,7 +192,7 @@ export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = fals
         </label>
 
         <div className="actions-row">
-          <button type="submit" disabled={isSubmitting}>
+          <button type="submit" disabled={isSubmitting || invalidPhone}>
             {isSubmitting ? 'Saving...' : record ? 'Save changes' : 'Add birthday'}
           </button>
         </div>

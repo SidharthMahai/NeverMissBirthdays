@@ -1,6 +1,6 @@
 # Google Sheets Format (NeverMissBirthdays)
 
-Use the shared tab `birthdays` with this header row in `A1:O1`:
+Use the shared tab `birthdays` with this header row in `A1:P1`:
 
 1. `record_id`
 2. `user_hash`
@@ -17,6 +17,10 @@ Use the shared tab `birthdays` with this header row in `A1:O1`:
 13. `last_24h_reminder_for`
 14. `last_day_reminder_for`
 15. `last_custom_reminder`
+16. `whatsapp_number` (optional, plain text with leading + and country code)
+
+Keep column P free for the Apps Script upgrade. Blank numbers open the WhatsApp
+chat picker. A saved number opens the corresponding chat with an editable draft.
 
 ## Reminder settings
 

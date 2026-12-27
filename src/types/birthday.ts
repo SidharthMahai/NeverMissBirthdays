@@ -12,6 +12,7 @@ export interface BirthdayRecord {
   month?: number;
   day?: number;
   email?: string;
+  whatsappNumber?: string;
   notes?: string;
   createdAt: string;
   updatedAt: string;
@@ -25,6 +26,7 @@ export interface BirthdayInput {
   month?: number;
   day?: number;
   email?: string;
+  whatsappNumber?: string;
   notes?: string;
 }
 

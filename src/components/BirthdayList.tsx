@@ -33,7 +33,7 @@ export const BirthdayList = ({
 
   return (
     <div className="list-shell">
-      {wishing && <WishDialog name={wishing.name} onClose={() => setWishing(undefined)} />}
+      {wishing && <WishDialog name={wishing.name} number={wishing.whatsappNumber} onClose={() => setWishing(undefined)} />}
       {records.map((record, index) => {
         const today = isBirthdayToday(record);
         const dueIn = daysUntilNextBirthday(record);

@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { wishTemplates } from '../utils/wishes';
+import { normalizeWhatsAppNumber, whatsAppLink } from '../utils/whatsapp';
 
 type Tone = keyof typeof wishTemplates;
 
-export function WishDialog({ name, onClose }: { name: string; onClose: () => void }) {
+export function WishDialog({ name, number, onClose }: { name: string; number?: string; onClose: () => void }) {
+  const recipient = normalizeWhatsAppNumber(number);
   const dialog = useRef<HTMLDialogElement>(null);
   const first = name.trim().split(/\s+/)[0];
   const [tone, setTone] = useState<Tone>('Short & Sweet');
@@ -42,10 +44,11 @@ export function WishDialog({ name, onClose }: { name: string; onClose: () => voi
         <small aria-live="polite">Wish {index + 1} of {options.length}</small>
         <button className="ghost" onClick={() => choose(tone)}>Generate another</button>
       </div>
-      <p>Choose the chat in WhatsApp and review your wish before sending.</p>
+      <p>{recipient ? 'Opening the chat for ' + recipient + '. Review your wish before sending.'
+        : 'Choose the chat in WhatsApp and review your wish before sending.'}</p>
       <a className="wish" target="_blank" rel="noopener noreferrer"
-        href={message.trim() ? 'https://wa.me/?text=' + encodeURIComponent(message.trim()) : undefined}>
-        Open WhatsApp
+        href={whatsAppLink(message, recipient)}>
+        {recipient ? 'Open chat with ' + first : 'Open WhatsApp'}
       </a>
     </dialog>
   );
