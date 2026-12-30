@@ -76,6 +76,7 @@ export const useBirthdays = (userId: string) => {
       const searchMatch =
         normalizedSearch.length === 0 ||
         record.name.toLowerCase().includes(normalizedSearch) ||
+        record.relation.toLowerCase().includes(normalizedSearch) ||
         record.notes?.toLowerCase().includes(normalizedSearch) ||
         record.email?.toLowerCase().includes(normalizedSearch);
 

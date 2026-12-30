@@ -51,7 +51,7 @@ are skipped. A manual workflow run also sends real emails due that day.
 - If `birthday_type = monthDay`:
   - `month` and `day` are required.
   - `date_iso` should be empty.
-- `relation`: `friend`, `family`, `colleague`, `other`.
+- `relation` stores a preset or a custom label of up to 40 characters.
 - `record_id`: UUID.
 - Timestamps are ISO strings in UTC.
 

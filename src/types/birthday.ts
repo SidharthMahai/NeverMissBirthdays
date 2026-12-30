@@ -1,4 +1,4 @@
-export type Relation = 'friend' | 'family' | 'colleague' | 'other';
+export type Relation = string;
 
 export type BirthdayType = 'full' | 'monthDay';
 
@@ -32,7 +32,7 @@ export interface BirthdayInput {
 
 export interface BirthdayFilters {
   search: string;
-  relation: Relation | 'all';
+  relation: Relation;
   month: number | 'all';
 }
 

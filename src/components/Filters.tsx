@@ -1,16 +1,18 @@
 import { BirthdayFilters } from '../types/birthday';
 import { MONTH_NAMES } from '../utils/date';
+import { relationLabel } from '../utils/relations';
 
 interface FiltersProps {
+  relations: string[];
   value: BirthdayFilters;
   onChange: (next: BirthdayFilters) => void;
 }
 
-export const Filters = ({ value, onChange }: FiltersProps) => {
+export const Filters = ({ value, onChange, relations }: FiltersProps) => {
   return (
     <div className="filters">
       <input
-        placeholder="Search names, notes, email..."
+        placeholder="Search names, relations, notes..."
         value={value.search}
         onChange={(event) => onChange({ ...value, search: event.target.value })}
       />
@@ -22,10 +24,7 @@ export const Filters = ({ value, onChange }: FiltersProps) => {
         }
       >
         <option value="all">All Relations</option>
-        <option value="friend">Friends</option>
-        <option value="family">Family</option>
-        <option value="colleague">Colleagues</option>
-        <option value="other">Other</option>
+        {relations.map(item => <option key={item} value={item}>{relationLabel(item)}</option>)}
       </select>
 
       <select

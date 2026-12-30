@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { PartyHeader } from './PartyHeader';
 
 interface AccessGateProps {
   onAccessGranted: (accessId: string) => void;
@@ -19,8 +20,8 @@ export const AccessGate = ({ onAccessGranted }: AccessGateProps) => {
   return (
     <div className="auth-shell">
       <div className="auth-card">
-        <span className="badge">NeverMissBirthdays</span>
-        <h1>Remember birthdays like someone who has their life together.</h1>
+        <PartyHeader />
+        <h1>More cake.<br />Fewer belated wishes.</h1>
         <p>
           Use your private access ID to unlock your birthday vault. Add dates once, and future-you gets
           timely email reminders before social disaster strikes.
@@ -38,8 +39,7 @@ export const AccessGate = ({ onAccessGranted }: AccessGateProps) => {
           <button type="submit">Enter NeverMissBirthdays</button>
         </form>
         <small>
-          No passwords. No OTP drama. Just your private ID, and eventually a very useful reminder email when
-          birthdays are due.
+          Keep your ID private. Anyone with it can access your birthdays.
         </small>
       </div>
     </div>

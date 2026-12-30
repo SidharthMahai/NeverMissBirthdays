@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { WishDialog } from './WishDialog';
 import { BirthdayRecord } from '../types/birthday';
-import { daysUntilNextBirthday, formatBirthday, isBirthdayToday, relationLabel } from '../utils/date';
+import { daysUntilNextBirthday, formatBirthday, isBirthdayToday } from '../utils/date';
+import { relationLabel } from '../utils/relations';
 
 export interface BirthdayListProps {
   records: BirthdayRecord[];

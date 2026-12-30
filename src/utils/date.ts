@@ -15,19 +15,6 @@ export const MONTH_NAMES = [
   'December',
 ] as const;
 
-export const relationLabel = (relation: BirthdayRecord['relation']) => {
-  switch (relation) {
-    case 'friend':
-      return 'Friend';
-    case 'family':
-      return 'Family';
-    case 'colleague':
-      return 'Colleague';
-    default:
-      return 'Other';
-  }
-};
-
 export const getRecordMonthDay = (record: BirthdayRecord) => {
   if (record.birthdayType === 'full') {
     if (!record.dateIso) {

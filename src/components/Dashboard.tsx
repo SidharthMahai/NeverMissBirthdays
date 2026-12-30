@@ -7,6 +7,8 @@ import { BirthdayFormModal } from './BirthdayFormModal';
 import { BirthdayList } from './BirthdayList';
 import { BirthdayCalendar } from './BirthdayCalendar';
 import { Filters } from './Filters';
+import { relationOptions } from '../utils/relations';
+import { PartyHeader } from './PartyHeader';
 import { ReminderSettingsModal } from './ReminderSettingsModal';
 import { StatCard } from './StatCard';
 
@@ -32,6 +34,7 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
   } = useBirthdays(accessId);
 
   const [modalOpen, setModalOpen] = useState(false);
+  const relations = relationOptions([...records.map(record => record.relation), filters.relation].filter(item => item !== 'all'));
   const [editing, setEditing] = useState<BirthdayRecord | undefined>();
   const [isSaving, setIsSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -133,9 +136,9 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div>
-          <span className="badge">NeverMissBirthdays</span>
-          <h1>Your anti-embarrassment birthday command center</h1>
+        <PartyHeader />
+        <div className="party-copy">
+          <h1>Who’s getting cake next?</h1>
           <p>
             Add birthdays once. Pick your email reminders, then let your memory go back to
             forgetting where you left your charger.
@@ -242,7 +245,7 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
             <button aria-pressed={calendar} onClick={() => setCalendar(true)}>Calendar</button>
           </div>
         </div>
-        {!calendar && <Filters value={filters} onChange={setFilters} />}
+        {!calendar && <Filters relations={relations} value={filters} onChange={setFilters} />}
         {loading ? (
           <div className="empty-inline">
             <p>Loading the celebration ledger...</p>
@@ -274,6 +277,7 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
 
       {modalOpen ? (
         <BirthdayFormModal
+          relations={relations}
           record={editing}
           onClose={() => setModalOpen(false)}
           onSave={async (input) => {

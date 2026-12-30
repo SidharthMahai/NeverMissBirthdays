@@ -1,24 +1,27 @@
 import { FormEvent, useMemo, useState } from 'react';
-import { BirthdayInput, BirthdayRecord, Relation } from '../types/birthday';
+import { BirthdayInput, BirthdayRecord } from '../types/birthday';
+import { relationLabel } from '../utils/relations';
 import { MONTH_NAMES } from '../utils/date';
 import { normalizeWhatsAppNumber } from '../utils/whatsapp';
 
 interface BirthdayFormModalProps {
+  relations: string[];
   record?: BirthdayRecord;
   onClose: () => void;
   onSave: (input: BirthdayInput) => Promise<void> | void;
   isSubmitting?: boolean;
 }
 
-const relationOptions: Relation[] = ['friend', 'family', 'colleague', 'other'];
-
 const twoDigit = (n: number) => n.toString().padStart(2, '0');
 
-export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = false }: BirthdayFormModalProps) => {
+export const BirthdayFormModal = ({ record, relations, onClose, onSave, isSubmitting = false }: BirthdayFormModalProps) => {
   const initialType = record?.birthdayType ?? 'monthDay';
   const [birthdayType, setBirthdayType] = useState<BirthdayInput['birthdayType']>(initialType);
   const [name, setName] = useState(record?.name ?? '');
-  const [relation, setRelation] = useState<Relation>(record?.relation ?? 'friend');
+  const [relation, setRelation] = useState(record?.relation ?? 'friend');
+  const [custom, setCustom] = useState('');
+  const label = custom.trim().replace(/\s+/g, ' ');
+  const invalidRelation = !relation && (!label || /^[=+@-]/.test(label) || label.toLowerCase() === 'all');
   const [dateIso, setDateIso] = useState(record?.dateIso ?? '');
   const [month, setMonth] = useState(record?.month ?? 1);
   const [day, setDay] = useState(record?.day ?? 1);
@@ -35,13 +38,13 @@ export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = fals
     if (isSubmitting) {
       return;
     }
-    if (!name.trim() || invalidPhone) {
+    if (!name.trim() || invalidPhone || invalidRelation) {
       return;
     }
 
     const input: BirthdayInput = {
       name,
-      relation,
+      relation: relation || relations.find(item => item.toLowerCase() === label.toLowerCase()) || label,
       birthdayType,
       whatsappNumber,
       notes,
@@ -89,14 +92,25 @@ export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = fals
 
         <label>
           Relation
-          <select value={relation} onChange={(event) => setRelation(event.target.value as Relation)} disabled={isSubmitting}>
-            {relationOptions.map((item) => (
+          <select value={relation} onChange={(event) => setRelation(event.target.value)} disabled={isSubmitting}>
+            <option value="">Custom relation...</option>
+            {relations.map((item) => (
               <option key={item} value={item}>
-                {item[0].toUpperCase() + item.slice(1)}
+                {relationLabel(item)}
               </option>
             ))}
           </select>
         </label>
+
+        {!relation && (
+          <label>
+            Custom relation
+            <input required maxLength={40} value={custom} disabled={isSubmitting}
+              placeholder="e.g. College roommate" onChange={event => setCustom(event.target.value)} />
+            <small>{custom && invalidRelation ? 'Choose a name other than All and start with a word.'
+              : 'You can reuse this label for other birthdays.'}</small>
+          </label>
+        )}
 
         <fieldset>
           <legend>Date Type</legend>
@@ -192,7 +206,7 @@ export const BirthdayFormModal = ({ record, onClose, onSave, isSubmitting = fals
         </label>
 
         <div className="actions-row">
-          <button type="submit" disabled={isSubmitting || invalidPhone}>
+          <button type="submit" disabled={isSubmitting || invalidPhone || invalidRelation}>
             {isSubmitting ? 'Saving...' : record ? 'Save changes' : 'Add birthday'}
           </button>
         </div>
