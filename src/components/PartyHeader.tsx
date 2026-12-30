@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from 'react';
 
 const themeKey = 'nevermissbirthdays_theme';
 
-export function PartyHeader() {
+export function PartyBrand() {
   const [dark, setDark] = useState(() => localStorage.getItem(themeKey) === 'dark');
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
@@ -10,7 +10,6 @@ export function PartyHeader() {
   }, [dark]);
 
   return (
-    <>
       <div className="party-brand">
         <span className="badge">NeverMissBirthdays</span>
         <button type="button" className="ghost theme-toggle" aria-pressed={dark}
@@ -23,6 +22,13 @@ export function PartyHeader() {
           {dark ? 'Light' : 'Dark'}
         </button>
       </div>
+  );
+}
+
+export function PartyHeader() {
+  return (
+    <>
+      <PartyBrand />
       <svg className="party-art" aria-hidden="true" viewBox="0 0 320 166" fill="none">
         <defs>
           <linearGradient id="icing">

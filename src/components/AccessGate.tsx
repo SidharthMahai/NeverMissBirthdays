@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
-import { PartyHeader } from './PartyHeader';
+import { PartyBrand } from './PartyHeader';
+import { BirthdayCake } from './BirthdayCake';
 
 interface AccessGateProps {
   onAccessGranted: (accessId: string) => void;
@@ -18,13 +19,14 @@ export const AccessGate = ({ onAccessGranted }: AccessGateProps) => {
   };
 
   return (
-    <div className="auth-shell">
-      <div className="auth-card">
-        <PartyHeader />
-        <h1>More cake.<br />Fewer belated wishes.</h1>
+    <main className="auth-shell">
+      <PartyBrand />
+      <div className="auth-stage">
+        <BirthdayCake />
+        <div className="auth-card">
+        <h1>More cake.<br /><em>Fewer belated</em> wishes.</h1>
         <p>
-          Use your private access ID to unlock your birthday vault. Add dates once, and future-you gets
-          timely email reminders before social disaster strikes.
+          Save birthdays once and get email reminders before the big day. You take the credit for remembering.
         </p>
 
         <form onSubmit={handleSubmit} className="auth-form">
@@ -36,12 +38,14 @@ export const AccessGate = ({ onAccessGranted }: AccessGateProps) => {
             placeholder="e.g. sidharth-personal"
             autoComplete="off"
           />
-          <button type="submit">Enter NeverMissBirthdays</button>
+          <button type="submit">Enter NeverMissBirthdays <span aria-hidden="true">&rarr;</span></button>
         </form>
         <small>
           Keep your ID private. Anyone with it can access your birthdays.
         </small>
+        </div>
       </div>
-    </div>
+      <footer>Created by <strong>Sidharth Mahai</strong></footer>
+    </main>
   );
 };
