@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { WishDialog } from './WishDialog';
 import { BirthdayRecord } from '../types/birthday';
-import { daysUntilNextBirthday, formatBirthday, isBirthdayToday } from '../utils/date';
+import { currentAge, daysUntilNextBirthday, formatBirthday, isBirthdayToday } from '../utils/date';
 import { relationLabel } from '../utils/relations';
 
 export interface BirthdayListProps {
@@ -37,6 +37,7 @@ export const BirthdayList = ({
       {wishing && <WishDialog name={wishing.name} number={wishing.whatsappNumber} onClose={() => setWishing(undefined)} />}
       {records.map((record, index) => {
         const today = isBirthdayToday(record);
+        const age = currentAge(record);
         const dueIn = daysUntilNextBirthday(record);
         const dueLabel = today ? 'Today' : Number.isFinite(dueIn) ? `${dueIn} day${dueIn === 1 ? '' : 's'}` : formatBirthday(record);
 
@@ -50,6 +51,7 @@ export const BirthdayList = ({
               <h4>{record.name}</h4>
               <span>
                 {relationLabel(record.relation)} • {formatBirthday(record)}
+                {age !== null && ` • Age ${age}`}
               </span>
               {record.notes ? <p>{record.notes}</p> : null}
             </div>

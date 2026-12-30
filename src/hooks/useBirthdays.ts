@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { birthdayStore } from '../services/birthdayStore';
 import { BirthdayFilters, BirthdayInput, BirthdayRecord } from '../types/birthday';
-import { birthdayMonth, daysUntilNextBirthday, isBirthdayToday } from '../utils/date';
+import { birthdayMonth, daysUntilNextBirthday, isBirthdayToday, UPCOMING_DAYS } from '../utils/date';
 
 const defaultFilters: BirthdayFilters = {
   search: '',
@@ -61,7 +61,7 @@ export const useBirthdays = (userId: string) => {
   const upcoming = useMemo(
     () => sortedRecords.filter((record) => {
       const days = daysUntilNextBirthday(record);
-      return Number.isFinite(days) && days > 0 && days <= 60;
+      return days > 0 && days <= UPCOMING_DAYS;
     }),
     [sortedRecords],
   );

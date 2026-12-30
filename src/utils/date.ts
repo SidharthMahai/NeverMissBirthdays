@@ -15,6 +15,8 @@ export const MONTH_NAMES = [
   'December',
 ] as const;
 
+export const UPCOMING_DAYS = 15;
+
 export const getRecordMonthDay = (record: BirthdayRecord) => {
   if (record.birthdayType === 'full') {
     if (!record.dateIso) {
@@ -28,6 +30,7 @@ export const getRecordMonthDay = (record: BirthdayRecord) => {
       return null;
     }
     return {
+      year: parsed.getFullYear(),
       month: parsed.getMonth() + 1,
       day: parsed.getDate(),
     };
@@ -43,6 +46,15 @@ export const getRecordMonthDay = (record: BirthdayRecord) => {
   };
 };
 
+export const currentAge = (record: BirthdayRecord, now = new Date()) => {
+  const birth = getRecordMonthDay(record);
+  if (birth?.year === undefined) return null;
+  const month = now.getMonth() + 1;
+  const pending = month < birth.month || (month === birth.month && now.getDate() < birth.day);
+  const age = now.getFullYear() - birth.year - (pending ? 1 : 0);
+  return age >= 0 ? age : null;
+};
+
 export const formatBirthday = (record: BirthdayRecord) => {
   const monthDay = getRecordMonthDay(record);
   if (!monthDay) {
@@ -51,10 +63,8 @@ export const formatBirthday = (record: BirthdayRecord) => {
 
   const monthName = MONTH_NAMES[monthDay.month - 1];
 
-  if (record.birthdayType === 'full' && record.dateIso) {
-    const isoLike = /^\d{4}-\d{2}-\d{2}$/.test(record.dateIso);
-    const year = new Date(isoLike ? `${record.dateIso}T00:00:00` : record.dateIso).getFullYear();
-    return `${monthName} ${monthDay.day}, ${year}`;
+  if (monthDay.year !== undefined) {
+    return `${monthName} ${monthDay.day}, ${monthDay.year}`;
   }
 
   return `${monthName} ${monthDay.day}`;

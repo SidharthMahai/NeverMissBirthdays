@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useBirthdays } from '../hooks/useBirthdays';
 import { birthdayStore } from '../services/birthdayStore';
 import { BirthdayRecord, ReminderSettings } from '../types/birthday';
-import { daysUntilNextBirthday, formatBirthday } from '../utils/date';
+import { daysUntilNextBirthday, formatBirthday, UPCOMING_DAYS } from '../utils/date';
 import { BirthdayFormModal } from './BirthdayFormModal';
 import { BirthdayList } from './BirthdayList';
 import { BirthdayCalendar } from './BirthdayCalendar';
@@ -180,7 +180,7 @@ export const Dashboard = ({ accessId, onChangeUser }: DashboardProps) => {
           icon={<span>🎉</span>}
         />
         <StatCard
-          title="Next 60 Days"
+          title={`Next ${UPCOMING_DAYS} Days`}
           value={String(upcoming.length)}
           subtitle="Upcoming birthdays worth planning now"
           icon={<span>📅</span>}
